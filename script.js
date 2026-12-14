@@ -1,0 +1,110 @@
+
+// ===== EDIT YOUR DATA HERE (all sample data) =====
+let tables = [
+  {name:"Table 1", type:"8-ft standard", rate:200, free:true},
+  {name:"Table 2", type:"8-ft standard", rate:200, free:true},
+  {name:"Table 3", type:"8-ft standard", rate:200, free:true},
+  {name:"Table 4", type:"8-ft standard", rate:200, free:true},
+  {name:"Table 5", type:"8-ft standard", rate:200, free:true},
+  {name:"Table 6", type:"8-ft standard", rate:200, free:true},
+  {name:"Table 7", type:"VIP table, 8-ft standard", rate:400, free:true}
+];
+const champions = [
+  ["Juan Dela Cruz","9-Ball Champion 2026"],
+  ["Maria Santos","8-Ball Champion 2026"],
+  ["Alex Reyes","10-Ball Champion 2025"]
+];
+const events = [
+  ["Friday 9-Ball Night","Every Friday, 7 PM. Entry ₱200."],
+  ["Holiday Cup","December 27, 2026, 1 PM. Open to all."],
+  ["Beginner Clinic","Every Sunday, 2 PM. Free with table rental."]
+];
+const staff = [
+  ["Carlo Mendoza","Manager"],
+  ["Jenny Lim","Cashier"],
+  ["Rico Tan","Coach and referee"],
+  ["Bea Cruz","Server"]
+];
+const menu = [
+  ["Sizzling sisig","Food",180],
+  ["Chicken wings","Food",220],
+  ["French fries","Food",90],
+  ["Iced tea","Drink",60],
+  ["Soft drinks","Drink",50],
+  ["Coffee","Drink",70]
+];
+
+// ===== DISPLAY =====
+const $ = id => document.getElementById(id);
+const cards = list => list.map(([title, text]) =>
+  `<div class="card"><h3>${title}</h3><p>${text}</p></div>`).join("");
+
+if ($("championList")) $("championList").innerHTML = cards(champions);
+if ($("eventList")) $("eventList").innerHTML = cards(events);
+if ($("staffList")) $("staffList").innerHTML = cards(staff);
+if ($("menuList")) $("menuList").innerHTML = menu.map(([item, type, price]) =>
+  `<tr><td>${item}</td><td>${type}</td><td>₱${price}</td></tr>`).join("");
+
+function showTables(filter){
+  if (!$("tableList")) return;
+  const list = tables.filter(t => filter === "all" || t.free);
+  $("tableList").innerHTML = list.map(t => `
+    <div class="card ${t.free ? "" : "busy"}">
+      <div class="table"><img src="${esc(t.photo || t.name.toLowerCase().replace(/\s+/g,"") + ".jpg")}" alt="${esc(t.name)}" onerror="this.remove()"></div>
+      <h3>${esc(t.name)}: ${t.free ? "Available" : "In use"}</h3>
+      <p>${esc(t.type)}, ₱${esc(t.rate)} per hour</p>
+    </div>`).join("") || "<p>All tables are in use. Please check back soon.</p>";
+}
+
+// ===== STAFF UPDATES THROUGH GOOGLE SHEETS =====
+// Paste the "Publish to web" CSV link of your sheet between the quotes.
+// Columns in row 1: name, type, rate, status, photo
+const SHEET_URL = "";
+let currentFilter = "available";
+
+function esc(v){
+  return String(v).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+}
+function readCSV(text){
+  const rows = [[]]; let cell = "", quoted = false;
+  for (let i = 0; i < text.length; i++){
+    const c = text[i];
+    if (c === '"'){
+      if (quoted && text[i+1] === '"'){ cell += '"'; i++; } else quoted = !quoted;
+    } else if (c === "," && !quoted){ rows.at(-1).push(cell); cell = ""; }
+    else if (c === "\n" && !quoted){ rows.at(-1).push(cell); cell = ""; rows.push([]); }
+    else if (c !== "\r") cell += c;
+  }
+  rows.at(-1).push(cell);
+  return rows;
+}
+async function loadSheet(){
+  if (!SHEET_URL) return;
+  try {
+    const res = await fetch(SHEET_URL, {cache:"no-store"});
+    if (!res.ok) return;
+    const [head, ...rows] = readCSV(await res.text());
+    const keys = head.map(h => h.trim().toLowerCase());
+    tables = rows.map(r => Object.fromEntries(keys.map((k, i) => [k, (r[i] || "").trim()])))
+      .filter(t => t.name)
+      .map(t => ({...t, free: t.status.toLowerCase() === "available"}));
+    if ($("tableCount")) $("tableCount").textContent = tables.length;
+    showTables(currentFilter);
+  } catch (e) { console.warn("Could not load the sheet", e); }
+}
+loadSheet();
+setInterval(loadSheet, 60000);
+
+document.querySelectorAll("[data-filter]").forEach(button => {
+  button.onclick = () => {
+    document.querySelectorAll("[data-filter]").forEach(b => b.classList.toggle("on", b === button));
+    currentFilter = button.dataset.filter;
+    showTables(currentFilter);
+  };
+});
+showTables("available");
+function closeIntro(){ $("intro").classList.add("hide"); sessionStorage.setItem("entered","1"); }
+if ($("intro") && sessionStorage.getItem("entered")) $("intro").remove();
+if ($("tableCount")) $("tableCount").textContent = tables.length;
+if ($("championCount")) $("championCount").textContent = champions.length;
+if ($("eventCount")) $("eventCount").textContent = events.length;

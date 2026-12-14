@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bilyaristas.</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="intro">
+  <div class="logo"><img src="logo.png" alt="Logo" onerror="this.parentNode.textContent='LOGO'"></div>
+  <h1>Bilyaristas</h1>
+  <p>Welcome. Your place for billiards, tournaments, food and drinks.</p>
+  <div class="row">
+    <a class="btn" href="#home" onclick="closeIntro()">Enter site</a>
+    <a class="btn ghost" href="#inquiry" onclick="closeIntro()">Send an inquiry</a>
+  </div>
+  <div class="stats">
+    <div><b id="tableCount"></b>Tables</div>
+    <div><b id="championCount"></b>Champions</div>
+    <div><b id="eventCount"></b>Events</div>
+  </div>
+</div>
+
+
+<header>
+  <div class="brand">
+    <!-- LOGO: put your image as "logo.png" in the same folder as this file -->
+    <div class="logo"><img src="logo.png" alt="Logo" onerror="this.parentNode.textContent='LOGO'"></div>
+    Bilyaristas
+  </div>
+  <nav>
+    <a href="index.html" aria-current="page">Home</a><a href="tables.html">Tables</a><a href="champions.html">Champions</a><a href="events.html">Events</a>
+    <a href="menu.html">Food &amp; drinks</a><a href="staff.html">Staff</a>
+  </nav>
+</header>
+
+<div class="hero" id="home">
+  <h1>Rack up. Break. Win.</h1>
+  <p>Open daily, 12 noon to 2 AM.</p>
+  <div class="row">
+    <a class="btn" href="tables.html">See available tables</a>
+    <a class="btn ghost" href="events.html">View events</a>
+  </div>
+  <p>Scroll to explore</p>
+</div>
+
+<section id="offer">
+  <h2>What we offer</h2>
+  <div class="grid">
+    <a class="card" href="tables.html"><h3>Table rental</h3><p>Standard, tournament and VIP tables by the hour.</p></a>
+    <a class="card" href="events.html"><h3>Tournaments</h3><p>Every wednesday and sunday</p></a>
+    <a class="card" href="menu.html"><h3>Food and drinks</h3><p>Order while you play.</p></a>
+  </div>
+</section>
+
+<section id="about">
+  <div class="about">
+    <div>
+      <h2>About us</h2>
+      <p class="lead">Bilyaristas is a billiards hall in Baliuag, Bulacan. Established in 2026 by Kurty kurt, we focus on giving casual players and competitors a quality place to play.</p>
+      <a class="btn" href="#inquiry">Send an inquiry</a>
+    </div>
+    <dl>
+      <div class="card"><dt>Owner</dt><dd>Kurty kurt</dd></div>
+      <div class="card"><dt>Business started</dt><dd>2026</dd></div>
+      <div class="card"><dt>Location</dt><dd>Baliuag, Bulacan</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="permits">
+  <h2>Certificates and permits</h2>
+  <div class="grid">
+    <div class="card"><h3>Business permit</h3><p>Add your document here.</p></div>
+    <div class="card"><h3>Barangay clearance</h3><p>Add your document here.</p></div>
+  </div>
+</section>
+
+<section id="location">
+  <h2>Location</h2>
+  <p>123 Sample Street, Your City<br>Phone: 0900 000 0000</p>
+  <!-- MAP: replace "Your+City" with your real address -->
+  <iframe title="Map" loading="lazy" src="https://maps.google.com/maps?q=Your+City&output=embed"></iframe>
+</section>
+
+<section id="inquiry">
+  <h2>Inquiry</h2>
+  <!-- Replace the email address with yours -->
+  <form action="mailto:you@example.com" method="post" enctype="text/plain">
+    <input name="Name" placeholder="Your name" aria-label="Your name" required>
+    <input name="Contact" placeholder="Phone or email" aria-label="Phone or email" required>
+    <textarea name="Message" rows="4" placeholder="Reservation or question" aria-label="Message" required></textarea>
+    <button class="btn">Send inquiry</button>
+  </form>
+</section>
+
+<footer>© 2026 Bilyaristas</footer>
+<script src="script.js"></script>
+</body>
+</html>
