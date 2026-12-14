@@ -180,3 +180,21 @@ dialog p { margin: 10px 0 18px; }
 @media (prefers-reduced-motion: reduce) {
   body::before, dialog[open] { animation: none; }
 }
+/* description box */
+dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(90%, 420px);
+  height: fit-content;
+  padding: 28px;
+  border: 1px solid #555;
+  border-radius: 18px;
+  background: #161616;
+  color: #e8e8e8;
+  text-align: center;
+}
+dialog h3 { font-size: 1.8rem; }
+dialog p { margin: 12px 0 20px; }
+dialog form { display: block; }
+dialog::backdrop { background: rgba(0,0,0,.7); }
