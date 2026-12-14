@@ -123,25 +123,32 @@ if ("IntersectionObserver" in window) {
     section.classList.add("wait");
     watcher.observe(section);
   });
-}
-// moving letters on headings
+}// cards appear one by one
 if ("IntersectionObserver" in window) {
-  const letterWatcher = new IntersectionObserver(entries => {
-    entries.forEach(e => e.target.classList.toggle("go", e.isIntersecting));
+  const cardWatcher = new IntersectionObserver(entries => {
+    entries.filter(e => e.isIntersecting).forEach((e, i) => {
+      e.target.animate(
+        [{opacity: 0, transform: "translateY(50px) scale(.95)"},
+         {opacity: 1, transform: "none"}],
+        {duration: 700, delay: i * 150, easing: "ease-out", fill: "backwards"}
+      );
+      e.target.style.visibility = "visible";
+      cardWatcher.unobserve(e.target);
+    });
   });
-
-  document.querySelectorAll(".hero h1, h2").forEach(heading => {
-    const text = heading.textContent.trim();
-    let n = 0;
-    heading.setAttribute("aria-label", text);
-    heading.innerHTML = text.split(/\s+/).map(word =>
-      '<span class="word" aria-hidden="true">' +
-      [...word].map(ch =>
-        `<span class="letter" style="animation-delay:${n++ * 0.05}s">${ch}</span>`
-      ).join("") +
-      "</span>"
-    ).join(" ");
-    heading.classList.add("letters");
-    letterWatcher.observe(heading);
+  document.querySelectorAll(".card").forEach(card => {
+    card.style.visibility = "hidden";
+    cardWatcher.observe(card);
   });
 }
+
+// numbers count up
+document.querySelectorAll(".stats b").forEach(number => {
+  const end = Number(number.textContent);
+  let now = 0;
+  number.textContent = 0;
+  const timer = setInterval(() => {
+    if (now >= end) return clearInterval(timer);
+    number.textContent = ++now;
+  }, 150);
+});
