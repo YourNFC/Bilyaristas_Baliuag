@@ -170,7 +170,7 @@ body::before { animation: zoom 14s ease-in-out infinite alternate; }
 }
 
 /* tap the background for a description */
-.hero { cursor: pointer; }
+
 dialog { margin: auto; max-width: min(90%, 420px); padding: 24px; border-radius: 18px;
   border: 1px solid #555; background: #161616; color: #e8e8e8; }
 dialog[open] { animation: drop .4s; }
