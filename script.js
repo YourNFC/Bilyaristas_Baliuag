@@ -171,4 +171,18 @@ document.querySelectorAll(".stats b").forEach(number => {
     if (now >= end) return clearInterval(timer);
     number.textContent = ++now;
   }, 150);
-});
+});// tap the headline background to see a description
+const hero = document.querySelector(".hero");
+if (hero) {
+  const box = document.createElement("dialog");
+  box.innerHTML = `
+    <h3>Our billiards hall</h3>
+    <p>Bilyaristas in Baliuag, Bulacan has 7 tables, including a VIP table. Open daily, 12 noon to 2 AM.</p>
+    <form method="dialog"><button class="btn">Close</button></form>`;
+  document.body.append(box);
+  hero.addEventListener("click", e => {
+    if (!e.target.closest("a, button")) box.showModal();
+  });
+  const hint = hero.querySelector(":scope > p:last-of-type");
+  if (hint) hint.textContent = "Tap the photo to learn more. Scroll to explore.";
+}
