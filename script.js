@@ -108,3 +108,19 @@ if ($("intro") && sessionStorage.getItem("entered")) $("intro").remove();
 if ($("tableCount")) $("tableCount").textContent = tables.length;
 if ($("championCount")) $("championCount").textContent = champions.length;
 if ($("eventCount")) $("eventCount").textContent = events.length;
+// show each section as you scroll to it
+if ("IntersectionObserver" in window) {
+  const watcher = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("show");
+        watcher.unobserve(entry.target);
+      }
+    });
+  }, { rootMargin: "0px 0px -60px 0px" });
+
+  document.querySelectorAll("section").forEach(section => {
+    section.classList.add("wait");
+    watcher.observe(section);
+  });
+}
