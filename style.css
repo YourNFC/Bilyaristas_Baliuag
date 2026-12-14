@@ -94,3 +94,25 @@ dd{font:700 1.8rem 'Barlow Condensed',sans-serif}
 
 /* background photo: put background.jpg in the same folder as this file */
 #intro,.hero{background:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.85)),url("/image/background.jpg") center/cover no-repeat,#161616}
+/* better layout */
+.logo { border: 0; }
+.hero p { color: #e8e8e8; }
+
+/* phones */
+@media (max-width: 700px) {
+  header { padding: 10px 16px; gap: 8px; }
+  .logo { width: 40px; height: 40px; }
+
+  /* menu in one row that swipes sideways */
+  nav { width: 100%; flex-wrap: nowrap; overflow-x: auto; padding: 3px 0; scrollbar-width: none; }
+  nav a { flex-shrink: 0; padding: 6px 14px; font-size: .95rem; }
+
+  .hero { min-height: 75vh; padding: 48px 20px; }
+  .hero h1 { font-size: clamp(2.4rem, 12vw, 3.6rem); margin-bottom: 8px; }
+  .hero .row { flex-direction: column; align-self: stretch; margin: 0 0 32px; }
+  .hero .btn { text-align: center; }
+
+  section { padding: 48px 20px; scroll-margin-top: 130px; }
+  h2 { font-size: 2rem; }
+  footer { padding: 24px 20px; }
+}
