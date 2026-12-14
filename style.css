@@ -148,3 +148,15 @@ body::before {
 
 /* let the photo show through */
 .hero { background: transparent; }
+/* moving letters */
+.word { display: inline-block; white-space: nowrap; }
+.letter { display: inline-block; opacity: 0; }
+.hero h1.letters { animation: none; }
+.letters.go .letter { animation: drop .6s both; }
+@keyframes drop {
+  from { opacity: 0; transform: translateY(-30px) rotate(-12deg); }
+  to   { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .letter { opacity: 1; }
+}
