@@ -93,4 +93,4 @@ dt{color:var(--gray)}
 dd{font:700 1.8rem 'Barlow Condensed',sans-serif}
 
 /* background photo: put background.jpg in the same folder as this file */
-#intro,.hero{background:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.85)),url("background.jpg") center/cover no-repeat,#161616}
+#intro,.hero{background:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.85)),url("/image/background.jpg") center/cover no-repeat,#161616}
