@@ -124,3 +124,24 @@ if ("IntersectionObserver" in window) {
     watcher.observe(section);
   });
 }
+// moving letters on headings
+if ("IntersectionObserver" in window) {
+  const letterWatcher = new IntersectionObserver(entries => {
+    entries.forEach(e => e.target.classList.toggle("go", e.isIntersecting));
+  });
+
+  document.querySelectorAll(".hero h1, h2").forEach(heading => {
+    const text = heading.textContent.trim();
+    let n = 0;
+    heading.setAttribute("aria-label", text);
+    heading.innerHTML = text.split(/\s+/).map(word =>
+      '<span class="word" aria-hidden="true">' +
+      [...word].map(ch =>
+        `<span class="letter" style="animation-delay:${n++ * 0.05}s">${ch}</span>`
+      ).join("") +
+      "</span>"
+    ).join(" ");
+    heading.classList.add("letters");
+    letterWatcher.observe(heading);
+  });
+}
