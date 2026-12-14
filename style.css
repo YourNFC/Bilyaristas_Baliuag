@@ -116,3 +116,19 @@ dd{font:700 1.8rem 'Barlow Condensed',sans-serif}
   h2 { font-size: 2rem; }
   footer { padding: 24px 20px; }
 }
+// show each section as you scroll to it
+if ("IntersectionObserver" in window) {
+  const watcher = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("show");
+        watcher.unobserve(entry.target);
+      }
+    });
+  }, { rootMargin: "0px 0px -60px 0px" });
+
+  document.querySelectorAll("section").forEach(section => {
+    section.classList.add("wait");
+    watcher.observe(section);
+  });
+}
